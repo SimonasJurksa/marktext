@@ -6,7 +6,7 @@ const { fileSearchMock, openFileAtCursorMock } = vi.hoisted(() => ({
   openFileAtCursorMock: vi.fn()
 }))
 
-vi.mock('@/util/openFileAtCursor', () => ({ openFileAtCursor: openFileAtCursorMock }))
+vi.mock('@/navigation/openAt', () => ({ openFileAtCursor: openFileAtCursorMock }))
 
 vi.mock('@/node/fileSearcher', () => ({
   default: class {

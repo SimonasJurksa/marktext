@@ -1577,7 +1577,9 @@ const handleFileChange = (payload: unknown) => {
     documentViewChanged()
   }
 
-  if (typeof scrollTop === 'number') {
+  // A line/ch cursor comes only from a jump to a location (folder search, quick
+  // open `path:line`, back/forward); the tab's remembered scroll would hide it.
+  if (typeof scrollTop === 'number' && !isIndexCursor(newCursor)) {
     // The synchronous rebuild and rAF scroll restore finish before paint; hiding here forces a second layout (#5860).
     scrollToCords(scrollTop)
   } else {

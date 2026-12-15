@@ -109,7 +109,7 @@ class QuickOpenCommand {
     if (this._target) {
       const position = this._target
       // Lazy: the editor store pulls in renderer globals this command's specs don't provide.
-      const { openFileAtCursor } = await import('@/util/openFileAtCursor')
+      const { openFileAtCursor } = await import('@/navigation/openAt')
       openFileAtCursor(id, { isCollapsed: true, anchor: position, focus: { ...position } })
       return
     }

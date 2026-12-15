@@ -63,7 +63,7 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue'
 import { useProjectStore } from '@/store/project'
-import { openFileAtCursor } from '@/util/openFileAtCursor'
+import { openFileAtCursor } from '@/navigation/openAt'
 import { useI18n } from 'vue-i18n'
 import { ArrowRight } from '@element-plus/icons-vue'
 import type { SearchResult, SearchMatch } from './types'
