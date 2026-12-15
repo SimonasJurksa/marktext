@@ -1,7 +1,12 @@
 import path from 'node:path'
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 
-const { fileSearchMock } = vi.hoisted(() => ({ fileSearchMock: vi.fn() }))
+const { fileSearchMock, openFileAtCursorMock } = vi.hoisted(() => ({
+  fileSearchMock: vi.fn(),
+  openFileAtCursorMock: vi.fn()
+}))
+
+vi.mock('@/util/openFileAtCursor', () => ({ openFileAtCursor: openFileAtCursorMock }))
 
 vi.mock('@/node/fileSearcher', () => ({
   default: class {
@@ -51,6 +56,7 @@ describe('QuickOpenCommand recent files', () => {
       }
     })
     fileSearchMock.mockReset()
+    openFileAtCursorMock.mockReset()
   })
 
   afterEach(() => {
@@ -166,5 +172,40 @@ describe('QuickOpenCommand recent files', () => {
       { id: RECENT, group: 'recently opened' },
       { id: found, group: 'file results' }
     ])
+  })
+
+  it('finds a pasted `path:line` and opens the file at that line', async() => {
+    vi.useFakeTimers()
+    recentDocuments = [{ pathname: RECENT, isDirectory: false }]
+    const command = makeCommand()
+    await command.run()
+
+    const search = command.search('notes/todo.md:158')
+    await vi.advanceTimersByTimeAsync(300)
+    expect((await search).map((item) => item.id)).toEqual([RECENT])
+
+    await command.executeSubcommand(RECENT)
+    expect(openFileAtCursorMock).toHaveBeenCalledWith(RECENT, {
+      isCollapsed: true,
+      anchor: { line: 157, ch: 0 },
+      focus: { line: 157, ch: 0 }
+    })
+    expect(window.electron.ipcRenderer.send).not.toHaveBeenCalled()
+  })
+
+  it('opens normally when the query has no line suffix', async() => {
+    vi.useFakeTimers()
+    recentDocuments = [{ pathname: RECENT, isDirectory: false }]
+    Object.assign(window, { marktext: { env: { windowId: 3 } } })
+    const command = makeCommand()
+    await command.run()
+
+    const search = command.search('todo')
+    await vi.advanceTimersByTimeAsync(300)
+    await search
+    await command.executeSubcommand(RECENT)
+
+    expect(openFileAtCursorMock).not.toHaveBeenCalled()
+    expect(window.electron.ipcRenderer.send).toHaveBeenCalledWith('mt::open-file-by-window-id', 3, RECENT)
   })
 })

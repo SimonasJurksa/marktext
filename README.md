@@ -13,17 +13,17 @@ this fork changes.
 
 ## What this fork adds
 
-| Feature | Status |
-|---|---|
-| [Switch to open file](#switch-to-open-file-ctrle) (<kbd>Ctrl</kbd>+<kbd>E</kbd>) | ✅ since 0.24.0-sj.1 |
-| [Plan questions: badge and answer wizard](#plan-questions-badge-and-answer-wizard-ctrlshiftk) (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>K</kbd>) | ✅ since 0.24.0-sj.2 |
-| [Fork defaults: auto save, tab bar, sidebar, session restore, newest files first](#fork-defaults) | ✅ since 0.24.0-sj.2, extended in sj.7 |
-| [Find in Files](#find-in-files-ctrlshiftf) (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F</kbd>) | ✅ since 0.24.0-sj.3 |
-| [Git annotations: blame, changes, commit details](#git-annotations-ctrlaltg) (<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>G</kbd>) | ✅ since 0.24.0-sj.4 |
-| [Back and forward through editing places](#back-and-forward-mouse-side-buttons-ctrlaltleftright) (mouse side buttons, <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>←</kbd>/<kbd>→</kbd>) | ✅ since 0.24.0-sj.6 |
-| [Double Shift opens the file search](#double-shift-find-a-file) | ✅ since 0.24.0-sj.6 |
-| [File tree: plan status dots, empty folders hidden](#file-tree-plan-status-dots-and-empty-folders) | ✅ since 0.24.0-sj.6 |
-| Git: changed-files panel, revert hunk / file | 🚧 planned |
+| Feature                                                                                                                                                                         | Status                                 |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------- |
+| [Switch to open file](#switch-to-open-file-ctrle) (<kbd>Ctrl</kbd>+<kbd>E</kbd>)                                                                                                | ✅ since 0.24.0-sj.1                   |
+| [Plan questions: badge and answer wizard](#plan-questions-badge-and-answer-wizard-ctrlshiftk) (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>K</kbd>)                                   | ✅ since 0.24.0-sj.2                   |
+| [Fork defaults: auto save, tab bar, sidebar, session restore, newest files first](#fork-defaults)                                                                               | ✅ since 0.24.0-sj.2, extended in sj.7 |
+| [Find in Files](#find-in-files-ctrlshiftf) (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F</kbd>)                                                                                      | ✅ since 0.24.0-sj.3                   |
+| [Git annotations: blame, changes, commit details](#git-annotations-ctrlaltg) (<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>G</kbd>)                                                      | ✅ since 0.24.0-sj.4                   |
+| [Back and forward through editing places](#back-and-forward-mouse-side-buttons-ctrlaltleftright) (mouse side buttons, <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>←</kbd>/<kbd>→</kbd>) | ✅ since 0.24.0-sj.6                   |
+| [Double Shift opens the file search](#double-shift-find-a-file)                                                                                                                 | ✅ since 0.24.0-sj.6                   |
+| [File tree: plan status dots, empty folders hidden](#file-tree-plan-status-dots-and-empty-folders)                                                                              | ✅ since 0.24.0-sj.6                   |
+| Git: changed-files panel, revert hunk / file                                                                                                                                    | 🚧 planned                             |
 
 ### Switch to open file (Ctrl+E)
 
@@ -74,12 +74,13 @@ What you get:
 - **Badge** — every document with at least one question shows `answered/total` in the title bar
   and on its tab: red while questions are open, green when all are answered. The number follows
   your edits live.
-- **Wizard** — <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>K</kbd> (or the badge, or *Edit → Answer Plan
-  Questions…*) opens a dialog that starts at the first unanswered question. The list on the left
-  shows progress and lets you jump around.
+- **Wizard** — <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>K</kbd> (or the badge, or _Edit → Answer Plan
+  Questions…_) opens a dialog that starts at the first unanswered question. It takes 90% of the
+  window, so long question texts fit. The list on the left shows progress with the full question
+  titles, keeps the current question in view and lets you jump around.
   - Letter keys <kbd>a</kbd>–<kbd>z</kbd> pick an option, <kbd>Enter</kbd> (or
     <kbd>Ctrl</kbd>+<kbd>Enter</kbd> inside the comment box) saves and moves on,
-    *Skip* leaves a question open, *Back* returns.
+    _Skip_ leaves a question open, _Back_ returns.
   - The answer is written into the document immediately as `a`, `a — your comment`, or free text
     when no option fits, on the `Answer:` line. The file is saved by auto save (below) or
     <kbd>Ctrl</kbd>+<kbd>S</kbd>; the write is a single undo step.
@@ -92,37 +93,37 @@ to <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>K</kbd>.
 The fork ships with the settings a plan-review workflow needs, so a fresh install needs no
 configuration:
 
-| Setting | Fork | Upstream |
-|---|---|---|
-| Auto save (agents read files from disk, unsaved edits are invisible to them) | on, 2 s | off, 5 s |
-| Tab bar | shown | hidden |
-| Sidebar | shown | hidden |
-| Title bar | in-app (custom) | in-app (custom) |
-| On startup | restore all windows, files, layout and caret positions | same |
-| File tree order | by modification time, newest first | by creation time, oldest first |
+| Setting                                                                      | Fork                                                   | Upstream                       |
+| ---------------------------------------------------------------------------- | ------------------------------------------------------ | ------------------------------ |
+| Auto save (agents read files from disk, unsaved edits are invisible to them) | on, 2 s                                                | off, 5 s                       |
+| Tab bar                                                                      | shown                                                  | hidden                         |
+| Sidebar                                                                      | shown                                                  | hidden                         |
+| Title bar                                                                    | in-app (custom)                                        | in-app (custom)                |
+| On startup                                                                   | restore all windows, files, layout and caret positions | same                           |
+| File tree order                                                              | by modification time, newest first                     | by creation time, oldest first |
 
-Every one of them can still be changed in *Preferences*. A `preferences.json` written by upstream
+Every one of them can still be changed in _Preferences_. A `preferences.json` written by upstream
 MarkText or by an older fork build is brought up to these defaults **once** on the next start
-(the file records `forkDefaultsVersion`); choices made after that are respected. *Preferences →
-General → Fork defaults → Restore all defaults* puts every setting back to the table above
+(the file records `forkDefaultsVersion`); choices made after that are respected. _Preferences →
+General → Fork defaults → Restore all defaults_ puts every setting back to the table above
 (keybindings are kept).
 
 Two upstream behaviours that fought these defaults were changed as well:
 
-- *View → Toggle Tab Bar* now writes `tabBarVisibility`, like the sidebar toggle always did, so a
+- _View → Toggle Tab Bar_ now writes `tabBarVisibility`, like the sidebar toggle always did, so a
   hidden or shown tab bar survives a restart.
 - Launching MarkText with a file (double click in the file manager, `marktext note.md`) used to
-  throw the saved session away and open only that file. With *Restore all windows* the previous
+  throw the saved session away and open only that file. With _Restore all windows_ the previous
   session comes back and the file is added to it.
 
 ### Find in Files (Ctrl+Shift+F)
 
-A *Find in Files* dialog that searches **any directory**, not only the open
-project (upstream's sidebar search stays available from *Edit → Find in Folder*, but is no longer
+A _Find in Files_ dialog that searches **any directory**, not only the open
+project (upstream's sidebar search stays available from _Edit → Find in Folder_, but is no longer
 bound to a key on Linux).
 
 - **Directory**: defaults to the last directory you searched (or the open folder / the current
-  file's folder). Type a path, pick one from the 10-entry history, or use the *…* button.
+  file's folder). Type a path, pick one from the 10-entry history, or use the _…_ button.
 - **File mask**: `*.md, *.txt, !*.min.js`. Remembered between searches; empty means every file.
 - **Cc / W / .\***: case sensitive, whole word, regular expression — remembered too.
 - **Multi-line queries**: <kbd>Shift</kbd>+<kbd>Enter</kbd> adds a line to the query, or write
@@ -133,7 +134,7 @@ bound to a key on Linux).
   <kbd>Enter</kbd> or a double click opens the file at that line (in the existing tab when it is
   already open).
 - Searches hidden files and files listed in `.gitignore`; stops after 100 matches and says so.
-  *Stop* cancels a long search. Powered by upstream's bundled ripgrep, no indexing.
+  _Stop_ cancels a long search. Powered by upstream's bundled ripgrep, no indexing.
 
 ### Git annotations (Ctrl+Alt+G)
 
@@ -141,16 +142,16 @@ Blame and change markers next to the text: who changed what, and what differs fr
 commit, for any file inside a Git repository. Everything runs through the `git` command that Ubuntu already has; nothing
 else to install.
 
-- **Annotate column** — <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>G</kbd> (or *View → Git Annotate*)
+- **Annotate column** — <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>G</kbd> (or _View → Git Annotate_)
   toggles a column on the left of the text. In WYSIWYG mode it has one row per block (paragraph,
   heading, list, code block …) showing the date and author of the newest commit that touched it;
   in source code mode it is a CodeMirror gutter with one row per line. Rows are tinted per author.
 - **Changes against HEAD** — a green edge marks added blocks/lines, blue marks modified ones, and a
   red underline marks the place where text was deleted (hover to read the deleted lines). Blocks
-  edited since the last commit read *Not committed*. Unsaved edits count too: the blame and the
+  edited since the last commit read _Not committed_. Unsaved edits count too: the blame and the
   diff are computed from the editor buffer, not only from the file on disk.
-- **Commit dialog** — click a row (or *View → Show Git Commit for Current Line*) to see the full
-  SHA with a *Copy SHA* button, author, date, the complete commit message and the files that commit
+- **Commit dialog** — click a row (or _View → Show Git Commit for Current Line_) to see the full
+  SHA with a _Copy SHA_ button, author, date, the complete commit message and the files that commit
   changed.
 - **Title bar** — a commit glyph next to the word count stands for the commit of the block under
   the caret (dashed and blue while the block is not committed). Hover it for author, relative and
@@ -166,14 +167,14 @@ marks the whole paragraph.
 
 ### Back and forward (mouse side buttons, Ctrl+Alt+Left/Right)
 
-MarkText remembers the places you edited, the way an IDE does, and the *back* / *forward* side
-buttons of a mouse (or <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>←</kbd> / <kbd>→</kbd>, *View → Back /
-Forward*) walk through them.
+MarkText remembers the places you edited, the way an IDE does, and the _back_ / _forward_ side
+buttons of a mouse (or <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>←</kbd> / <kbd>→</kbd>, _View → Back /
+Forward_) walk through them.
 
 - A place is a file plus a line. A new entry is recorded whenever you land in another file (tab,
   file tree, <kbd>Ctrl</kbd>+<kbd>E</kbd>, <kbd>Ctrl</kbd>+<kbd>P</kbd>, Find in Files, the plan
   wizard) and whenever the caret jumps more than 10 lines inside the same file. Smaller caret
-  moves only update the current entry, so *back* returns to where you worked, not to the previous
+  moves only update the current entry, so _back_ returns to where you worked, not to the previous
   line.
 - Works in both WYSIWYG and source code mode; in WYSIWYG the caret lands on the block that
   contains the line.
@@ -188,32 +189,36 @@ Two quick taps of the **left** <kbd>Shift</kbd> open the project-wide file searc
 second tap has to come within 300 ms, each press must be short, and any other key in between
 cancels the gesture, so typing capital letters never triggers it.
 
+Paste a location such as `plans/00-pamatas-plan.md:158` (or `…:158:7` with a column) and the
+search ignores the `:158` suffix when matching; opening the result puts the cursor on line 158
+(column 7). An already open file just jumps to that line.
+
 ### File tree: plan status dots and empty folders
 
 - Every Markdown file with [plan questions](#plan-questions-badge-and-answer-wizard-ctrlshiftk)
-  shows a dot after its name in the file tree and in the *Opened files* list: **red** while
+  shows a dot after its name in the file tree and in the _Opened files_ list: **red** while
   questions are still open, **green** when all are answered. Hover for `3 of 5 plan questions
-  answered`. Files that are open are counted from the editor buffer (unsaved answers count
+answered`. Files that are open are counted from the editor buffer (unsaved answers count
   immediately); everything else is read from disk and refreshed when the file changes.
-- Folders that contain no listed file, directly or in any subfolder, are hidden. *Show empty
-  folders* in the tree's right-click menu lists them again (remembered per machine). A folder you
+- Folders that contain no listed file, directly or in any subfolder, are hidden. _Show empty
+  folders_ in the tree's right-click menu lists them again (remembered per machine). A folder you
   create from the tree stays visible while it is still empty.
 
 ## Changed keybindings (Linux)
 
-| Action | Upstream | This fork |
-|---|---|---|
-| Switch to open file | — | <kbd>Ctrl</kbd>+<kbd>E</kbd> |
-| Source code mode | <kbd>Ctrl</kbd>+<kbd>E</kbd> | <kbd>Ctrl</kbd>+<kbd>/</kbd> |
-| Find in Files dialog | — | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F</kbd> |
-| Sidebar Find in Folder | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F</kbd> | unbound (Edit menu, command palette) |
-| Answer plan questions | — | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>K</kbd> |
-| Insert code fence | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>K</kbd> | <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>K</kbd> |
-| Git annotations (blame and changes) | — | <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>G</kbd> |
-| Back / forward through editing places | — | <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>←</kbd> / <kbd>→</kbd>, mouse side buttons |
-| Project-wide file search | <kbd>Ctrl</kbd>+<kbd>P</kbd> | <kbd>Ctrl</kbd>+<kbd>P</kbd> or double <kbd>Shift</kbd> (left) |
+| Action                                | Upstream                                      | This fork                                                                      |
+| ------------------------------------- | --------------------------------------------- | ------------------------------------------------------------------------------ |
+| Switch to open file                   | —                                             | <kbd>Ctrl</kbd>+<kbd>E</kbd>                                                   |
+| Source code mode                      | <kbd>Ctrl</kbd>+<kbd>E</kbd>                  | <kbd>Ctrl</kbd>+<kbd>/</kbd>                                                   |
+| Find in Files dialog                  | —                                             | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F</kbd>                                  |
+| Sidebar Find in Folder                | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F</kbd> | unbound (Edit menu, command palette)                                           |
+| Answer plan questions                 | —                                             | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>K</kbd>                                  |
+| Insert code fence                     | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>K</kbd> | <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>K</kbd>                                    |
+| Git annotations (blame and changes)   | —                                             | <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>G</kbd>                                    |
+| Back / forward through editing places | —                                             | <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>←</kbd> / <kbd>→</kbd>, mouse side buttons |
+| Project-wide file search              | <kbd>Ctrl</kbd>+<kbd>P</kbd>                  | <kbd>Ctrl</kbd>+<kbd>P</kbd> or double <kbd>Shift</kbd> (left)                 |
 
-All of them can be changed in *Preferences → Keybindings*.
+All of them can be changed in _Preferences → Keybindings_.
 
 ## Scope
 
@@ -242,24 +247,26 @@ wget https://github.com/SimonasJurksa/marktext/releases/download/v0.24.0-sj.8/ma
 sudo apt install --allow-downgrades ./marktext-linux-0.24.0-sj.8.deb
 ```
 
-`--allow-downgrades` is needed because Debian treats `0.24.0~sj.8` as *older* than upstream's
+`--allow-downgrades` is needed because Debian treats `0.24.0~sj.8` as _older_ than upstream's
 `0.24.0~dev`. The Git features need `git` installed.
 
 Releases are built by GitHub Actions (`.github/workflows/release.yml`, Linux x64 only): pushing a
 `v*` tag builds the `.deb` inside an Ubuntu 20.04 container, so the package runs on Ubuntu 20.04
 and newer, and publishes it with a `SHA256SUMS.txt`. The same workflow can be started by hand from
-the *Actions* tab for an existing tag. On a fresh fork, GitHub keeps workflows disabled until they
-are enabled once on the *Actions* tab.
+the _Actions_ tab for an existing tag. On a fresh fork, GitHub keeps workflows disabled until they
+are enabled once on the _Actions_ tab.
 
 ## Build from source
 
 Requirements: Node.js ≥ 22.12, pnpm 10 (`corepack enable`), a C++ toolchain that understands
-C++20 (GCC 13 is known to work), and the X11 headers for `native-keymap`.
+C++20 (GCC 13 is known to work; GCC 11 and 12 reject Electron 45's V8 headers with
+`expected identifier before '__attribute__'`), `pkg-config`, the X11 headers for `native-keymap`
+and the libsecret headers for `keytar`.
 
-On Ubuntu 20.04 specifically:
+On Ubuntu 20.04 specifically (22.04 needs the same packages):
 
 ```sh
-sudo apt install libx11-dev libxkbfile-dev
+sudo apt install pkg-config libx11-dev libxkbfile-dev libsecret-1-dev
 sudo add-apt-repository ppa:ubuntu-toolchain-r/test && sudo apt install g++-13
 export CC=gcc-13 CXX=g++-13
 export LDFLAGS="-static-libstdc++ -static-libgcc"
@@ -281,6 +288,8 @@ Only the `deb` target is built; AppImage/snap/rpm were dropped from `electron-bu
 
 ## Release notes
 
+- **0.24.0-sj.10** — plan question wizard takes 90% of the window instead of a fixed 880 px;
+  the question list shows full titles and keeps the current question in view.
 - **0.24.0-sj.9** — plan questions: options are taken only in sequence `a)`, `b)`, `c)` …, so a
   wrapped explanation line starting with `b)` or an example paragraph starting with `a)` no
   longer shows up as an option in the wizard; text between the options and the answer line is
@@ -288,8 +297,8 @@ Only the `deb` target is built; AppImage/snap/rpm were dropped from `electron-bu
 - **0.24.0-sj.8** — the title-bar blame text is replaced by a commit glyph; the details moved to
   its tooltip, clicking it still opens the commit dialog.
 - **0.24.0-sj.7** — fork defaults extended (tab bar and sidebar shown, session restore, files
-  newest first) with a one-time migration of existing preference files and a *Restore all
-  defaults* button; the tab bar toggle is persisted; launching with a file no longer discards
+  newest first) with a one-time migration of existing preference files and a _Restore all
+  defaults_ button; the tab bar toggle is persisted; launching with a file no longer discards
   the saved session.
 - **0.24.0-sj.6** — back/forward navigation through editing places (mouse side buttons,
   <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>←</kbd>/<kbd>→</kbd>); double left <kbd>Shift</kbd> opens

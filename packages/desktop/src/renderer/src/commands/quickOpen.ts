@@ -9,6 +9,8 @@ import type { RecentDocument } from '@shared/types/ipc'
 
 const SPECIAL_CHARS = /[\[\]\\^$.\|\?\*\+\(\)\/]{1}/g // eslint-disable-line no-useless-escape
 const PATH_SEPARATOR = /[\\/]/
+// `path/file.md:158` or `path/file.md:158:7`, as compilers and grep print locations (1-based).
+const LINE_SUFFIX = /^(.+?):(\d+)(?::(\d+))?$/
 
 interface QuickOpenSubcommand {
   id: string
@@ -42,6 +44,7 @@ class QuickOpenCommand {
   private _sequence = 0
   private _recentDocuments: RecentDocument[] = []
   private _recentPaths = new Set<string>()
+  private _target: { line: number; ch: number } | null = null
 
   constructor(rootState: RootState) {
     this.id = 'file.quick-open'
@@ -64,6 +67,11 @@ class QuickOpenCommand {
     const sequence = ++this._sequence
     this._cancelFn?.()
     this._cancelFn = null
+    const location = LINE_SUFFIX.exec(query.trim())
+    this._target = location
+      ? { line: Math.max(0, Number(location[2]) - 1), ch: Math.max(0, Number(location[3] ?? 1) - 1) }
+      : null
+    if (location) query = location[1]
     if (!query) return this.subcommands.map(item => ({ ...item, ...this._getPath(item.id) }))
     const timeout = delay(300)
     this._cancelFn = () => timeout.cancel()
@@ -98,6 +106,13 @@ class QuickOpenCommand {
   }
 
   executeSubcommand = async(id: string): Promise<void> => {
+    if (this._target) {
+      const position = this._target
+      // Lazy: the editor store pulls in renderer globals this command's specs don't provide.
+      const { openFileAtCursor } = await import('@/util/openFileAtCursor')
+      openFileAtCursor(id, { isCollapsed: true, anchor: position, focus: { ...position } })
+      return
+    }
     const { windowId } = window.marktext!.env!
     window.electron.ipcRenderer.send('mt::open-file-by-window-id', windowId, id)
   }
@@ -116,6 +131,7 @@ class QuickOpenCommand {
     this.subcommands = []
     this._recentDocuments = []
     this._recentPaths.clear()
+    this._target = null
   }
 
   _roots = (): string[] => this._folderState.availableRoots?.map(root => root.pathname)

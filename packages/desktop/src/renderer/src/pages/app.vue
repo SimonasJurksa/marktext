@@ -92,7 +92,9 @@ const handleShiftKeyDown = (event: KeyboardEvent): void => {
 }
 const handleShiftKeyUp = (event: KeyboardEvent): void => {
   const completed = doubleShift.keyUp(event, event.timeStamp)
-  if (completed) bus.emit('cmd::execute', 'file.quick-open')
+  // The command is registered a moment after the window boots; a gesture before that is dropped.
+  const isRegistered = commandCenterStore.rootCommand.subcommands.some((c) => c.id === 'file.quick-open')
+  if (completed && isRegistered) bus.emit('cmd::execute', 'file.quick-open')
 }
 
 const timer = ref<ReturnType<typeof setTimeout> | null>(null)

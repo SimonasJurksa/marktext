@@ -4,7 +4,8 @@
       v-model="visible"
       :modal="true"
       class="ag-dialog-table plan-wizard-dialog"
-      width="880px"
+      width="90%"
+      top="5vh"
       :title="t('planQuestions.title')"
       @opened="focusBody"
     >
@@ -151,8 +152,12 @@ const reload = (): void => {
 }
 
 const focusBody = (): void => {
-  // Keep focus on the dialog so letter hotkeys and Enter work right away.
-  nextTick(() => body.value?.focus())
+  // Keep focus on the dialog so letter hotkeys and Enter work right away, and
+  // the current question visible in the list (titles wrap, so the list is long).
+  nextTick(() => {
+    body.value?.focus()
+    body.value?.querySelector('.plan-wizard__item.active')?.scrollIntoView({ block: 'nearest' })
+  })
 }
 
 const loadQuestion = (): void => {
@@ -286,7 +291,21 @@ onBeforeUnmount(() => {
 </script>
 
 <style>
+/* The dialog takes 90% of the window in both directions (width="90%",
+   top="5vh"): long question texts and the question list need the room. */
+.plan-wizard-dialog.el-dialog {
+  display: flex;
+  flex-direction: column;
+  height: 90vh;
+  margin-bottom: 0;
+}
+.plan-wizard-dialog .el-dialog__header,
+.plan-wizard-dialog .el-dialog__footer {
+  flex: 0 0 auto;
+}
 .plan-wizard-dialog .el-dialog__body {
+  flex: 1 1 auto;
+  min-height: 0;
   padding: 0 20px 10px;
 }
 </style>
@@ -295,13 +314,12 @@ onBeforeUnmount(() => {
 .plan-wizard__body {
   display: flex;
   gap: 16px;
-  min-height: 360px;
-  max-height: 70vh;
+  height: 100%;
   outline: none;
   color: var(--editorColor);
 }
 .plan-wizard__list {
-  flex: 0 0 240px;
+  flex: 0 0 clamp(240px, 30%, 520px);
   overflow-y: auto;
   border-right: 1px solid var(--floatBorderColor);
   padding-right: 8px;
@@ -338,9 +356,9 @@ onBeforeUnmount(() => {
   font-weight: 600;
 }
 .plan-wizard__item-title {
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  line-height: 1.35;
   color: var(--editorColor80);
 }
 .plan-wizard__main {
@@ -400,6 +418,7 @@ onBeforeUnmount(() => {
 }
 .plan-wizard__comment {
   display: block;
+  box-sizing: border-box;
   width: 100%;
   margin-top: 4px;
   padding: 6px 8px;

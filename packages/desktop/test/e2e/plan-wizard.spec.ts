@@ -45,6 +45,15 @@ test('plan badge counts answers and the Ctrl+Shift+K wizard writes them into the
     await sendIpcToRenderer(app, 'mt::execute-command-by-id', 'edit.answer-plan-questions')
     await expect(dialog).toBeVisible()
     await expect(dialog.locator('.plan-wizard__title')).toContainText('K1. Which database?')
+    // The dialog takes 90% of the window in both directions, so long question
+    // texts and the question list fit. toPass() waits out the open animation.
+    await expect(async() => {
+      const box = (await dialog.boundingBox()) ?? { y: 0, width: 0, height: 0 }
+      const viewport = await page.evaluate(() => ({ width: window.innerWidth, height: window.innerHeight }))
+      expect(box.width / viewport.width).toBeCloseTo(0.9, 2)
+      expect(box.height / viewport.height).toBeCloseTo(0.9, 2)
+      expect(box.y / viewport.height).toBeCloseTo(0.05, 2)
+    }).toPass()
     await expect(dialog.locator('.plan-wizard__option').filter({ hasText: 'Postgres' })).toContainText('recommended')
 
     // Letter hotkey picks an option, Enter moves on and writes the answer.
