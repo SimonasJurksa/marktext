@@ -171,12 +171,19 @@ jobs:
   build-mac:
     name: Build macos-arm64
     needs: validate
-    runs-on: macos-26
+    # Cross-compiled on Intel: GitHub's arm64 macOS runners are often out of
+    # capacity, and a job that finds none for 15 minutes is cancelled.
+    runs-on: macos-15-intel
     steps:
       - name: Check out Git repository
         uses: actions/checkout@v7.0.1
         with:
           ref: ${{ env.RELEASE_TAG }}
+
+      # ripgrep ships one optional package per CPU and pnpm installs only the
+      # host's; x64 stays because the build tools themselves run on Intel.
+      - name: Install arm64 packages next to x64
+        run: printf '\nsupportedArchitectures:\n  cpu:\n    - x64\n    - arm64\n' >> pnpm-workspace.yaml
 
       - name: Setup pnpm + Node + dependencies
         uses: ./.github/actions/setup
@@ -200,9 +207,8 @@ jobs:
           CSC_IDENTITY_AUTO_DISCOVERY: 'false'
 
       # There is no Apple Developer certificate, so the app is only ad-hoc
-      # signed. Apple Silicon kills apps whose signature is broken, hence the
-      # signature check and a real launch of the app from the zip users get.
-      - name: Check signature, architecture and launch
+      # signed. Apple Silicon kills apps whose signature is broken.
+      - name: Check signature and architecture
         shell: bash
         run: |
           set -euo pipefail
@@ -219,6 +225,44 @@ jobs:
               exit 1
             fi
           done < <(find "$app/Contents/MacOS" "$app/Contents/Resources/app.asar.unpacked" -type f \( -name '*.node' -o -name rg -o -name MarkText \) -not -path '*x64*')
+          for name in keytar.node ced.node keymapping.node rg; do
+            if [ -z "$(find "$app/Contents/Resources" -name "$name" -not -path '*x64*')" ]; then
+              echo "::error::${name} for arm64 is missing from the app"
+              exit 1
+            fi
+          done
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: marktext-macos-arm64
+          retention-days: 7
+          if-no-files-found: error
+          path: |
+            dist/*.dmg
+            dist/*.zip
+
+  # Starts the built app on a real Apple Silicon machine. Not required by the
+  # release job: a missing runner must not hold back a finished build.
+  launch-mac:
+    name: Launch on Apple Silicon
+    needs: build-mac
+    runs-on: macos-26
+    steps:
+      - name: Download the macOS build
+        uses: actions/download-artifact@v8.0.2
+        with:
+          name: marktext-macos-arm64
+          path: dist
+
+      - name: Launch the app
+        shell: bash
+        run: |
+          set -euo pipefail
+          trap 'echo "::error::check aborted at line ${LINENO}: ${BASH_COMMAND}"' ERR
+          unpacked=$(mktemp -d)
+          ditto -x -k dist/marktext-mac-arm64-*.zip "$unpacked"
+          app="$unpacked/MarkText.app"
           "$app/Contents/MacOS/MarkText" > launch.log 2>&1 &
           pid=$!
           sleep 20
@@ -233,16 +277,6 @@ jobs:
             exit 1
           fi
           kill "$pid"
-
-      - name: Upload artifact
-        uses: actions/upload-artifact@v7.0.2
-        with:
-          name: marktext-macos-arm64
-          retention-days: 7
-          if-no-files-found: error
-          path: |
-            dist/*.dmg
-            dist/*.zip
 
   release:
     name: Publish GitHub Release

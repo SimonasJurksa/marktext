@@ -284,7 +284,7 @@ blocked by Gatekeeper until the `xattr` line has been run. The Git features need
 
 Releases are built by GitHub Actions (`.github/workflows/release.yml`): pushing a
 `v*` tag builds the `.deb` inside an Ubuntu 20.04 container, so the package runs on Ubuntu 20.04
-and newer, builds the macOS app on an Apple Silicon runner, and publishes both with a
+and newer, cross-compiles the macOS app on an Intel Mac runner, and publishes both with a
 `SHA256SUMS.txt`. The same workflow can be started by hand from
 the _Actions_ tab for an existing tag. On a fresh fork, GitHub keeps workflows disabled until they
 are enabled once on the _Actions_ tab.
