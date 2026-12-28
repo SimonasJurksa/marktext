@@ -34,26 +34,28 @@ Modifier keys use their full macOS names and appear in this order: Control, Opti
 
 #### Edit menu
 
-| Id                        | Default                                           | Description                                     |
-| :------------------------ | ------------------------------------------------- | ----------------------------------------------- |
-| `edit.undo`               | <kbd>Command</kbd>+<kbd>Z</kbd>                   | Undo last operation                             |
-| `edit.redo`               | <kbd>Shift</kbd>+<kbd>Command</kbd>+<kbd>Z</kbd>  | Redo last operation                             |
-| `edit.cut`                | <kbd>Command</kbd>+<kbd>X</kbd>                   | Cut selected text                               |
-| `edit.copy`               | <kbd>Command</kbd>+<kbd>C</kbd>                   | Copy selected text                              |
-| `edit.paste`              | <kbd>Command</kbd>+<kbd>V</kbd>                   | Paste text                                      |
-| `edit.copy-as-rich`       | <kbd>Shift</kbd>+<kbd>Command</kbd>+<kbd>C</kbd>  | Copy selected text as markdown                  |
-| `edit.copy-as-html`       | -                                                 | Copy selected text as html                      |
-| `edit.paste-as-plaintext` | <kbd>Shift</kbd>+<kbd>Command</kbd>+<kbd>V</kbd>  | Paste clipboard contents as plain text          |
-| `edit.select-all`         | <kbd>Command</kbd>+<kbd>A</kbd>                   | Select all text of the document                 |
-| `edit.duplicate`          | <kbd>Shift</kbd>+<kbd>Command</kbd>+<kbd>E</kbd> | Duplicate the current paragraph                 |
-| `edit.create-paragraph`   | <kbd>Shift</kbd>+<kbd>Command</kbd>+<kbd>N</kbd>  | Create a new paragraph after the current one    |
-| `edit.delete-paragraph`   | <kbd>Shift</kbd>+<kbd>Command</kbd>+<kbd>D</kbd>  | Delete current paragraph                        |
-| `edit.find`               | <kbd>Command</kbd>+<kbd>F</kbd>                   | Find information in the document                |
-| `edit.find-next`          | <kbd>Command</kbd>+<kbd>G</kbd>                   | Continue the search and find the next match     |
-| `edit.find-previous`      | <kbd>Shift</kbd>+<kbd>Command</kbd>+<kbd>G</kbd>  | Continue the search and find the previous match |
-| `edit.replace`            | <kbd>Option</kbd>+<kbd>Command</kbd>+<kbd>F</kbd> | Replace the information with a replacement      |
-| `edit.find-in-folder`     | <kbd>Shift</kbd>+<kbd>Command</kbd>+<kbd>F</kbd>  | Find files contain the keyword in opend folder  |
-| `edit.screenshot`         | <kbd>Option</kbd>+<kbd>Command</kbd>+<kbd>A</kbd> | Get the screenshot                              |
+| Id                           | Default                                           | Description                                     |
+| :--------------------------- | ------------------------------------------------- | ----------------------------------------------- |
+| `edit.undo`                  | <kbd>Command</kbd>+<kbd>Z</kbd>                   | Undo last operation                             |
+| `edit.redo`                  | <kbd>Shift</kbd>+<kbd>Command</kbd>+<kbd>Z</kbd>  | Redo last operation                             |
+| `edit.cut`                   | <kbd>Command</kbd>+<kbd>X</kbd>                   | Cut selected text                               |
+| `edit.copy`                  | <kbd>Command</kbd>+<kbd>C</kbd>                   | Copy selected text                              |
+| `edit.paste`                 | <kbd>Command</kbd>+<kbd>V</kbd>                   | Paste text                                      |
+| `edit.copy-as-rich`          | <kbd>Shift</kbd>+<kbd>Command</kbd>+<kbd>C</kbd>  | Copy selected text as markdown                  |
+| `edit.copy-as-html`          | -                                                 | Copy selected text as html                      |
+| `edit.paste-as-plaintext`    | <kbd>Shift</kbd>+<kbd>Command</kbd>+<kbd>V</kbd>  | Paste clipboard contents as plain text          |
+| `edit.select-all`            | <kbd>Command</kbd>+<kbd>A</kbd>                   | Select all text of the document                 |
+| `edit.duplicate`             | <kbd>Shift</kbd>+<kbd>Command</kbd>+<kbd>E</kbd>  | Duplicate the current paragraph                 |
+| `edit.create-paragraph`      | <kbd>Shift</kbd>+<kbd>Command</kbd>+<kbd>N</kbd>  | Create a new paragraph after the current one    |
+| `edit.delete-paragraph`      | <kbd>Shift</kbd>+<kbd>Command</kbd>+<kbd>D</kbd>  | Delete current paragraph                        |
+| `edit.find`                  | <kbd>Command</kbd>+<kbd>F</kbd>                   | Find information in the document                |
+| `edit.find-next`             | <kbd>Command</kbd>+<kbd>G</kbd>                   | Continue the search and find the next match     |
+| `edit.find-previous`         | <kbd>Shift</kbd>+<kbd>Command</kbd>+<kbd>G</kbd>  | Continue the search and find the previous match |
+| `edit.replace`               | <kbd>Option</kbd>+<kbd>Command</kbd>+<kbd>F</kbd> | Replace the information with a replacement      |
+| `edit.find-in-folder`        | -                                                 | Find files contain the keyword in opend folder  |
+| `edit.find-in-files`         | <kbd>Shift</kbd>+<kbd>Command</kbd>+<kbd>F</kbd>  | Find in Files dialog (any directory, preview)   |
+| `edit.answer-plan-questions` | <kbd>Shift</kbd>+<kbd>Command</kbd>+<kbd>K</kbd>  | Answer plan questions (wizard)                  |
+| `edit.screenshot`            | <kbd>Option</kbd>+<kbd>Command</kbd>+<kbd>A</kbd> | Get the screenshot                              |
 
 #### Paragraph menu
 
@@ -110,19 +112,22 @@ Modifier keys use their full macOS names and appear in this order: Control, Opti
 
 #### View menu
 
-| Id                      | Default                                            | Description                              |
-| ----------------------- | -------------------------------------------------- | ---------------------------------------- |
-| `view.command-palette`  | <kbd>Shift</kbd>+<kbd>Command</kbd>+<kbd>P</kbd>   | Toggle command palette                   |
-| `view.read-only-mode`   | <kbd>Control</kbd>+<kbd>Command</kbd>+<kbd>R</kbd> | Toggle Reading Mode for the current tab  |
-| `view.source-code-mode` | <kbd>Option</kbd>+<kbd>Command</kbd>+<kbd>S</kbd>  | Switch to source code mode               |
-| `view.typewriter-mode`  | <kbd>Option</kbd>+<kbd>Command</kbd>+<kbd>T</kbd>  | Enable typewriter mode                   |
-| `view.focus-mode`       | <kbd>Shift</kbd>+<kbd>Command</kbd>+<kbd>J</kbd>   | Enable focus mode                        |
-| `view.toggle-sidebar`   | <kbd>Command</kbd>+<kbd>J</kbd>                    | Toggle sidebar                           |
-| `view.toggle-tabbar`    | <kbd>Option</kbd>+<kbd>Command</kbd>+<kbd>B</kbd>  | Toggle tabbar                            |
-| `view.toggle-toc`       | <kbd>Command</kbd>+<kbd>K</kbd>                    | Toggle table of contents                 |
-| `view.toggle-dev-tools` | <kbd>Option</kbd>+<kbd>Command</kbd>+<kbd>I</kbd>  | Toggle developer tools (debug mode only) |
-| `view.dev-reload`       | <kbd>Option</kbd>+<kbd>Command</kbd>+<kbd>R</kbd>  | Reload window (debug mode only)          |
-| `view.reload-images`    | <kbd>Command</kbd>+<kbd>R</kbd>                    | Reload images                            |
+| Id                         | Default                                               | Description                                |
+| -------------------------- | ----------------------------------------------------- | ------------------------------------------ |
+| `view.command-palette`     | <kbd>Shift</kbd>+<kbd>Command</kbd>+<kbd>P</kbd>      | Toggle command palette                     |
+| `view.read-only-mode`      | <kbd>Control</kbd>+<kbd>Command</kbd>+<kbd>R</kbd>    | Toggle Reading Mode for the current tab    |
+| `view.source-code-mode`    | <kbd>Option</kbd>+<kbd>Command</kbd>+<kbd>S</kbd>     | Switch to source code mode                 |
+| `view.typewriter-mode`     | <kbd>Option</kbd>+<kbd>Command</kbd>+<kbd>T</kbd>     | Enable typewriter mode                     |
+| `view.focus-mode`          | <kbd>Shift</kbd>+<kbd>Command</kbd>+<kbd>J</kbd>      | Enable focus mode                          |
+| `view.toggle-sidebar`      | <kbd>Command</kbd>+<kbd>J</kbd>                       | Toggle sidebar                             |
+| `view.toggle-tabbar`       | <kbd>Option</kbd>+<kbd>Command</kbd>+<kbd>B</kbd>     | Toggle tabbar                              |
+| `view.toggle-toc`          | <kbd>Command</kbd>+<kbd>K</kbd>                       | Toggle table of contents                   |
+| `view.toggle-git-annotate` | <kbd>Option</kbd>+<kbd>Command</kbd>+<kbd>G</kbd>     | Toggle Git annotations (blame and changes) |
+| `view.navigate-back`       | <kbd>Option</kbd>+<kbd>Command</kbd>+<kbd>Left</kbd>  | Back through editing places                |
+| `view.navigate-forward`    | <kbd>Option</kbd>+<kbd>Command</kbd>+<kbd>Right</kbd> | Forward through editing places             |
+| `view.toggle-dev-tools`    | <kbd>Option</kbd>+<kbd>Command</kbd>+<kbd>I</kbd>     | Toggle developer tools (debug mode only)   |
+| `view.dev-reload`          | <kbd>Option</kbd>+<kbd>Command</kbd>+<kbd>R</kbd>     | Reload window (debug mode only)            |
+| `view.reload-images`       | <kbd>Command</kbd>+<kbd>R</kbd>                       | Reload images                              |
 
 ## Available key bindings
 
@@ -150,4 +155,5 @@ Modifier keys use their full macOS names and appear in this order: Control, Opti
 | Id                       | Default                         | Description                   |
 | ------------------------ | ------------------------------- | ----------------------------- |
 | `file.quick-open`        | <kbd>Command</kbd>+<kbd>P</kbd> | Open quick open dialog        |
+| `file.quick-open-tabs`   | <kbd>Command</kbd>+<kbd>E</kbd> | Switch to an open file        |
 | `file.quick-open-recent` | <kbd>Control</kbd>+<kbd>R</kbd> | Open recent files and folders |

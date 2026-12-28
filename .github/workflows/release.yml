@@ -1,8 +1,8 @@
-name: Release (Linux .deb)
+name: Release (Linux .deb, macOS arm64)
 
-# Linux-only fork: every `v*` tag builds the Ubuntu .deb on GitHub's runners and
-# publishes it as a GitHub Release, so other machines can `wget` it. The upstream
-# six-platform matrix was dropped on purpose; see README "Scope".
+# Every `v*` tag builds the Ubuntu .deb and the Apple Silicon macOS app on
+# GitHub's runners and publishes them as one GitHub Release. The rest of the
+# upstream six-platform matrix was dropped on purpose; see README "Scope".
 
 on:
   push:
@@ -41,7 +41,7 @@ jobs:
         run: |
           tag="${RELEASE_TAG}"
           if [[ "${GITHUB_REF}" == refs/heads/* ]]; then
-            echo "Branch build of '${tag}': the .deb is built and checked, nothing is released."
+            echo "Branch build of '${tag}': the packages are built and checked, nothing is released."
             exit 0
           fi
           # SemVer 2.0.0 with leading "v"
@@ -168,9 +168,85 @@ jobs:
           done
           exit "$fail"
 
+  build-mac:
+    name: Build macos-arm64
+    needs: validate
+    runs-on: macos-15
+    steps:
+      - name: Check out Git repository
+        uses: actions/checkout@v7.0.1
+        with:
+          ref: ${{ env.RELEASE_TAG }}
+
+      - name: Setup pnpm + Node + dependencies
+        uses: ./.github/actions/setup
+        with:
+          node-version: '24.14.1'
+
+      # Must be set before postinstall runs electron-rebuild.
+      - name: Set C++20 for native modules
+        run: echo "CXXFLAGS=-std=gnu++20 -stdlib=libc++" >> "$GITHUB_ENV"
+
+      - name: Run postinstall
+        run: pnpm tsx scripts/postinstall.ts
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          npm_config_user_agent: 'pnpm'
+
+      - name: Build .dmg and .zip
+        run: pnpm run build:mac:arm64
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+
+      # There is no Apple Developer certificate, so the app is only ad-hoc
+      # signed. Apple Silicon kills apps whose signature is broken, hence the
+      # signature check and a real launch of the app from the zip users get.
+      - name: Check signature, architecture and launch
+        shell: bash
+        run: |
+          set -euo pipefail
+          trap 'echo "::error::check aborted at line ${LINENO}: ${BASH_COMMAND}"' ERR
+          unpacked=$(mktemp -d)
+          ditto -x -k dist/marktext-mac-arm64-*.zip "$unpacked"
+          app="$unpacked/MarkText.app"
+          codesign --verify --deep --strict --verbose=2 "$app"
+          while IFS= read -r binary; do
+            archs=$(lipo -archs "$binary")
+            echo "${binary#"$app"/}: ${archs}"
+            if [[ "$archs" != *arm64* ]]; then
+              echo "::error::${binary#"$app"/} has no arm64 code (${archs})"
+              exit 1
+            fi
+          done < <(find "$app/Contents/MacOS" "$app/Contents/Resources/app.asar.unpacked" -type f \( -name '*.node' -o -name rg -o -name MarkText \) -not -path '*x64*')
+          "$app/Contents/MacOS/MarkText" > launch.log 2>&1 &
+          pid=$!
+          sleep 20
+          if ! kill -0 "$pid" 2>/dev/null; then
+            cat launch.log
+            echo "::error::MarkText exited within 20 s of launch"
+            exit 1
+          fi
+          cat launch.log
+          if ! pgrep -f 'MarkText Helper \(Renderer\)' > /dev/null; then
+            echo "::error::MarkText started but opened no editor window"
+            exit 1
+          fi
+          kill "$pid"
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: marktext-macos-arm64
+          retention-days: 7
+          if-no-files-found: error
+          path: |
+            dist/*.dmg
+            dist/*.zip
+
   release:
     name: Publish GitHub Release
-    needs: build
+    needs: [build, build-mac]
     if: startsWith(github.ref, 'refs/tags/') || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-24.04
     # Per-job permissions REPLACE workflow-level ones, so re-declare
@@ -180,10 +256,11 @@ jobs:
       contents: write
       actions: read
     steps:
-      - name: Download the .deb artifact
+      - name: Download the build artifacts
         uses: actions/download-artifact@v8.0.2
         with:
-          name: marktext-linux-x64
+          pattern: marktext-*
+          merge-multiple: true
           path: dist
 
       - name: Generate SHA256SUMS.txt
@@ -198,15 +275,27 @@ jobs:
       - name: Compose release notes body
         run: |
           deb=$(cd dist && ls *.deb | head -n 1)
+          mac=$(cd dist && ls marktext-mac-arm64-*.zip | head -n 1)
           {
-            echo "Linux-only MarkText fork. Ubuntu/Debian x86_64 package built by GitHub Actions from tag \`${RELEASE_TAG}\`; runs on Ubuntu 20.04 and newer."
+            echo "MarkText fork built by GitHub Actions from tag \`${RELEASE_TAG}\`: an Ubuntu/Debian x86_64 package (Ubuntu 20.04 and newer) and a macOS app for Apple Silicon."
             echo ""
-            echo "## Install"
+            echo "## Install on Ubuntu/Debian"
             echo '```sh'
             echo "wget https://github.com/${GITHUB_REPOSITORY}/releases/download/${RELEASE_TAG}/${deb}"
             echo "sudo apt install ./${deb}"
             echo '```'
             echo "If apt refuses to replace an upstream \`0.24.0~dev\` build, run \`sudo apt remove marktext\` first. The Git features need \`git\` installed."
+            echo ""
+            echo "## Install on macOS (Apple Silicon)"
+            echo 'Quit MarkText first if it is running.'
+            echo '```sh'
+            echo "curl -fL -o /tmp/marktext.zip https://github.com/${GITHUB_REPOSITORY}/releases/download/${RELEASE_TAG}/${mac}"
+            echo "rm -rf /Applications/MarkText.app"
+            echo "ditto -x -k /tmp/marktext.zip /Applications"
+            echo "xattr -dr com.apple.quarantine /Applications/MarkText.app"
+            echo "open /Applications/MarkText.app"
+            echo '```'
+            echo "The app is not notarized by Apple; the \`xattr\` line is what lets a browser-downloaded copy start."
             echo ""
             echo "## Verifying downloads"
             echo '```sh'

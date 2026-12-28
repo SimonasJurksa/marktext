@@ -38,9 +38,9 @@ const keybindings: Map<string, string> = new Map([
   ['edit.find-next', 'Cmd+G'],
   ['edit.find-previous', 'Cmd+Shift+G'],
   ['edit.replace', 'Command+Option+F'],
-  ['edit.find-in-folder', 'Shift+Command+F'],
-  ['edit.find-in-files', ''],
-  ['edit.answer-plan-questions', ''],
+  ['edit.find-in-folder', ''],
+  ['edit.find-in-files', 'Shift+Command+F'],
+  ['edit.answer-plan-questions', 'Shift+Command+K'],
   ['edit.screenshot', 'Command+Option+A'], // macOS only
 
   ['paragraph.heading-1', 'Command+1'],
@@ -92,10 +92,10 @@ const keybindings: Map<string, string> = new Map([
   ['view.focus-mode', 'Command+Shift+J'],
   ['view.toggle-sidebar', 'Command+J'],
   ['view.toggle-toc', 'Command+K'],
-  ['view.toggle-git-annotate', ''],
+  ['view.toggle-git-annotate', 'Command+Option+G'],
   ['view.git-commit-at-cursor', ''],
-  ['view.navigate-back', ''],
-  ['view.navigate-forward', ''],
+  ['view.navigate-back', 'Command+Option+Left'],
+  ['view.navigate-forward', 'Command+Option+Right'],
   ['view.toggle-tabbar', 'Command+Option+B'],
   ['view.toggle-dev-tools', 'Command+Option+I'],
   ['view.dev-reload', 'Command+Option+R'],
@@ -117,7 +117,7 @@ const keybindings: Map<string, string> = new Map([
   ['tabs.switchToTenth', 'Ctrl+0'],
   ['file.quick-open', 'Command+P'],
   ['file.quick-open-recent', 'Control+R'],
-  ['file.quick-open-tabs', '']
+  ['file.quick-open-tabs', 'Command+E']
 ])
 
 export default keybindings
