@@ -2,7 +2,7 @@
 
 <h1 align="center">MarkText — fork for working with AI agents</h1>
 
-An Ubuntu-first fork (with an Apple Silicon macOS build) of [MarkText](https://github.com/marktext/marktext), tuned as a
+An Ubuntu-first fork (it also builds on Apple Silicon Macs) of [MarkText](https://github.com/marktext/marktext), tuned as a
 lightweight Markdown editor for people who work next to AI coding agents such as Claude Code:
 review the agent's plans, answer the questions it leaves in them, and search quickly across
 everything on disk — without a full IDE.
@@ -234,9 +234,9 @@ All of them can be changed in _Preferences → Keybindings_.
 ## Scope
 
 - Primarily **Ubuntu** (built and tested on 20.04; newer releases need nothing special).
-- **macOS on Apple Silicon** (M1 and newer) is built by CI, which also checks that the app starts;
+- **macOS on Apple Silicon** (M1 and newer) is supported by building from source with one command;
   day-to-day use happens on Linux. Intel Mac and Windows builds are not maintained here.
-- Shipped as a `.deb` and a macOS `.zip`/`.dmg`, versioned `<upstream>-sj.<n>` (for example `0.24.0-sj.3`).
+- Shipped as a `.deb`, versioned `<upstream>-sj.<n>` (for example `0.24.0-sj.3`).
 - Regularly rebased on upstream `develop`.
 
 ## Install
@@ -266,26 +266,28 @@ sudo apt install --allow-downgrades ./marktext-linux-0.24.0-sj.8.deb
 
 ### macOS (Apple Silicon)
 
-Since 0.24.0-sj.12. Quit MarkText first if it is running, then in Terminal:
+There is no ready-made download; the Mac builds the app itself. With Apple's Command Line Tools
+in place (`xcode-select --install`), run in Terminal:
 
 ```sh
-curl -fL -o /tmp/marktext.zip https://github.com/SimonasJurksa/marktext/releases/download/v0.24.0-sj.12/marktext-mac-arm64-0.24.0-sj.12.zip
-rm -rf /Applications/MarkText.app
-ditto -x -k /tmp/marktext.zip /Applications
-xattr -dr com.apple.quarantine /Applications/MarkText.app
-open /Applications/MarkText.app
+git clone https://github.com/SimonasJurksa/marktext.git
+cd marktext
+make mac-install
 ```
 
-The app is ad-hoc signed, not notarized by Apple. A copy downloaded with a browser is therefore
-blocked by Gatekeeper until the `xattr` line has been run. The Git features need `git`
-(`xcode-select --install`).
+This builds the app, replaces `/Applications/MarkText.app` and opens it. Quit MarkText first if it
+is running. To update later, run `git pull && make mac-install` in the same directory.
+`make mac-build` only builds, into `dist/mac-arm64/`.
+
+The script (`scripts/build-macos.sh`) keeps its own Node.js and pnpm under
+`~/Library/Caches/marktext-build` and leaves the system's versions alone. An app built on the same
+Mac is not quarantined, so it needs no Apple notarization to start.
 
 ### How releases are built
 
-Releases are built by GitHub Actions (`.github/workflows/release.yml`): pushing a
+Releases are built by GitHub Actions (`.github/workflows/release.yml`, Linux x64 only): pushing a
 `v*` tag builds the `.deb` inside an Ubuntu 20.04 container, so the package runs on Ubuntu 20.04
-and newer, cross-compiles the macOS app on an Intel Mac runner, and publishes both with a
-`SHA256SUMS.txt`. The same workflow can be started by hand from
+and newer, and publishes it with a `SHA256SUMS.txt`. The same workflow can be started by hand from
 the _Actions_ tab for an existing tag. On a fresh fork, GitHub keeps workflows disabled until they
 are enabled once on the _Actions_ tab.
 
@@ -318,11 +320,11 @@ pnpm --filter marktext test:e2e  # Playwright, needs a display
 ```
 
 On Linux only the `deb` and `tar.gz` targets are built; AppImage/snap/rpm were dropped from
-`electron-builder.yml`. The macOS app has to be built on a Mac: `pnpm run build:mac:arm64`.
+`electron-builder.yml`. For macOS see [Install](#macos-apple-silicon).
 
 ## Release notes
 
-- **0.24.0-sj.12** — macOS build for Apple Silicon, with default shortcuts for the fork's features.
+- **0.24.0-sj.12** — `make mac-install` builds and installs the app on Apple Silicon Macs, with default shortcuts for the fork's features.
 - **0.24.0-sj.10** — plan question wizard takes 90% of the window instead of a fixed 880 px;
   the question list shows full titles and keeps the current question in view.
 - **0.24.0-sj.9** — plan questions: options are taken only in sequence `a)`, `b)`, `c)` …, so a
